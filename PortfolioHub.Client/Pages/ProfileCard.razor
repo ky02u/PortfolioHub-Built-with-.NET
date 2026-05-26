@@ -1,0 +1,39 @@
+@using PortfolioHub.Client.Services
+
+@inject UserSessionService Session
+
+<div class="card p-4 mb-4 shadow-sm text-center">
+
+    <img src="https://github.com/ky02u.png"
+         class="img-fluid rounded-circle mx-auto mb-3"
+         width="150"
+         height="150" />
+
+    <h3>Daniel Ortiz</h3>
+
+    <p class="text-muted">
+        Backend and full-stack developer focused on ASP.NET Core, Blazor, APIs, and secure software development.
+    </p>
+
+    @if (Session.IsLoggedIn)
+    {
+        <div class="alert alert-success mt-3">
+
+            <strong>Logged in as:</strong> @Session.Email
+
+            <br />
+
+            <strong>Role:</strong> @Session.Role
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-secondary mt-3">
+
+            User is not logged in.
+
+        </div>
+    }
+
+</div>

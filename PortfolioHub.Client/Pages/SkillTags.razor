@@ -1,0 +1,38 @@
+@using PortfolioHub.Client.Models
+@using PortfolioHub.Client.Services
+
+@inject SkillService SkillService
+
+<h3 class="mb-3">Skills</h3>
+
+@if (skills == null)
+{
+    <p>Loading skills...</p>
+}
+else if (!skills.Any())
+{
+    <p>No skills found.</p>
+}
+else
+{
+    <div class="mb-4">
+
+        @foreach (var skill in skills)
+        {
+            <span class="badge bg-dark me-2 mb-2 p-2">
+                @skill.Name
+            </span>
+        }
+
+    </div>
+}
+
+@code {
+
+    private List<Skill>? skills;
+
+    protected override async Task OnInitializedAsync()
+    {
+        skills = await SkillService.GetSkillsAsync();
+    }
+}

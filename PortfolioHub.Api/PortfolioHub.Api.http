@@ -1,0 +1,6 @@
+@PortfolioHub.Api_HostAddress = http://localhost:5047
+
+GET {{PortfolioHub.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

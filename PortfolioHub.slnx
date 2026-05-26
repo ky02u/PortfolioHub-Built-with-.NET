@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PortfolioHub.Api/PortfolioHub.Api.csproj" />
+  <Project Path="PortfolioHub.Client/PortfolioHub.Client.csproj" />
+</Solution>

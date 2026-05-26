@@ -1,0 +1,52 @@
+@using PortfolioHub.Client.Models
+@using PortfolioHub.Client.Services
+
+@inject ProjectService ProjectService
+
+<h3 class="mb-3">Projects</h3>
+
+@if (projects == null)
+{
+    <p>Loading projects...</p>
+}
+else if (!projects.Any())
+{
+    <p>No projects found.</p>
+}
+else
+{
+    <div class="row">
+
+        @foreach (var project in projects)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+
+                <div class="card h-100 shadow-sm p-3">
+
+                    <h5>@project.Title</h5>
+
+                    <p>@project.Description</p>
+
+                    <a href="@project.GitHubUrl"
+                       target="_blank"
+                       class="btn btn-dark mt-auto">
+                        View on GitHub
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+}
+
+@code {
+
+    private List<Project>? projects;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projects = await ProjectService.GetProjectsAsync();
+    }
+}
